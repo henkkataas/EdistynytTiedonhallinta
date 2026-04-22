@@ -32,11 +32,11 @@ def fetch_and_save_s3_data(location_id, start_date, end_date):
                 """
                 
                 cursor.execute(sql, (
-                    row['location_id'], # CSV:n location_id
-                    row['parameter'],   # CSV:n parameter
-                    row['value'],       # CSV:n value
-                    row['units'],       # CSV:n units (tämä korjattiin!)
-                    row['datetime']     # CSV:n datetime
+                    row['location_id'],
+                    row['parameter'],
+                    row['value'],
+                    row['units'],    
+                    row['datetime']
                 ))
             
             conn.commit()
