@@ -22,6 +22,7 @@ def fetch_and_save_s3_data(location_id, start_date, end_date):
         
         if response.status_code == 200:
             df = pd.read_csv(io.BytesIO(response.content), compression='gzip')
+            df['datetime'] = pd.to_datetime(df['datetime']).dt.strftime('%Y-%m-%d %H:%M:%S')
             
             for _, row in df.iterrows():
                 # SQL-lause mittaustietojen tallentamiseen
